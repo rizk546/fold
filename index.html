@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lockfold — private photo vault</title>
+<meta name="description" content="Lockfold is a private photo vault for iPhone and Android. Photos are encrypted on your phone, with no cloud and no account. Join the waitlist.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png">
+<meta property="og:title" content="Lockfold — Your private photos. Only on your phone.">
+<meta property="og:description" content="Encrypted on your phone. Never uploaded. Coming soon to iPhone and Android — join the waitlist.">
+<meta property="og:image" content="https://lockfold.co.uk/og-share-image-1200x630.png">
+<meta property="og:url" content="https://lockfold.co.uk/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D0E12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, confident, plain — a well-made safe, not an alarm.
+   IDEA: the Split Shield's fold — everything on the page is either "out in the open" or "folded away".
+   PICTURE: a phone holding a locked vault of everyday photos, beside the shield.
+   COLOUR and TYPE: brand ink, paper and orange (accent only); Space Grotesk 700 headlines, Inter body.
+   LAYOUT: Vaultaire-style long scroll — header, trust chips, hero + signup, comparison, features, steps, scenario, FAQ, final signup. */
+:root{--ink:#0D0E12;--ink2:#1A1C22;--ink3:#24262D;--paper:#F2EEE6;--orange:#FF6A3D;--deep:#C2410C;--muted:#C9C4BA;--dim:#8C8A85;--line:rgba(242,238,230,.1);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6.2vw,72px)}
+h2{font-size:clamp(32px,4.2vw,48px)}
+h3{font-size:20px;line-height:1.25}
+p{margin:0}
+.acc{color:var(--orange)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(64px,9vw,120px) 0}
+.lede{color:var(--muted);font-size:clamp(17px,1.6vw,20px);line-height:1.5;max-width:56ch}
+.eyebrow{color:var(--orange);font-weight:600;font-size:14px;margin-bottom:14px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(13,14,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:68px}
+.nav .logo{display:block;height:30px;flex:none}.nav .logo svg{height:100%;width:auto;display:block}
+.nav nav{display:flex;gap:26px;margin-left:auto;font-size:15px;color:var(--muted)}
+.nav nav a{text-decoration:none}.nav nav a:hover{color:var(--paper)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--orange);color:var(--ink);font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s,background .15s}
+.btn:hover{background:#ff7e57;transform:translateY(-1px)}
+.btn:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.nav .btn{min-height:42px;padding:0 18px;font-size:15px}
+
+/* trust chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--ink2);font-size:14px;color:var(--muted);white-space:nowrap}
+.chip svg{flex:none}
+
+/* hero */
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(64px,8vw,110px);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-12%;top:-10%;width:70vw;max-width:900px;aspect-ratio:1;background:radial-gradient(closest-side,rgba(255,106,61,.16),transparent 70%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center;position:relative}
+.hero h1{margin:22px 0 22px}
+.hero .chips{margin-top:28px}
+
+/* signup */
+.signup{display:flex;gap:10px;margin-top:32px;max-width:520px;flex-wrap:wrap}
+.signup input[type=email]{flex:1 1 240px;min-height:54px;padding:0 20px;border-radius:999px;border:1px solid rgba(242,238,230,.2);background:var(--ink2);color:var(--paper);font:16px Inter,sans-serif}
+.signup input::placeholder{color:var(--dim)}
+.signup .btn{min-height:54px;flex:0 0 auto}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fine{margin-top:12px;font-size:13px;color:var(--dim);max-width:520px}
+.done{display:none;margin-top:32px;max-width:520px;padding:20px 22px;border-radius:24px;background:var(--ink2);border:1px solid rgba(255,106,61,.35)}
+.done strong{font-family:"Space Grotesk",sans-serif;font-size:22px;display:block;margin-bottom:4px}
+.done p{color:var(--muted);font-size:15px}
+.done .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ghost{background:transparent;color:var(--paper);border:1px solid rgba(242,238,230,.25);min-height:44px;font-size:15px}
+.ghost:hover{background:var(--ink3)}
+.err{color:#ff8a6a;font-size:14px;margin-top:10px;display:none}
+.form.sent .signup,.form.sent .fine{display:none}.form.sent .done{display:block}
+
+/* phone */
+.stage{position:relative;display:flex;justify-content:center;padding:20px 0}
+.phone{width:min(330px,82vw);aspect-ratio:9/19.2;border-radius:46px;background:#050507;padding:11px;box-shadow:0 0 0 1px rgba(242,238,230,.14),0 40px 80px -20px rgba(0,0,0,.8),0 0 120px -30px rgba(255,106,61,.35);position:relative;z-index:2;animation:float 7s ease-in-out infinite}
+.screen{height:100%;border-radius:36px;background:var(--ink);overflow:hidden;display:flex;flex-direction:column}
+.status{display:flex;justify-content:space-between;align-items:center;padding:14px 24px 6px;font-size:12px;font-weight:600}
+.island{width:88px;height:24px;border-radius:20px;background:#000}
+.apphead{padding:10px 18px 12px;display:flex;align-items:center;justify-content:space-between}
+.apphead b{font-family:"Space Grotesk",sans-serif;font-size:22px}
+.apphead span{font-size:11px;color:var(--dim)}
+.apphead .lockpill,.lockpill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--ink);background:var(--orange);padding:5px 10px;border-radius:999px}
+.tabs{display:flex;gap:6px;padding:0 18px 12px}
+.tabs i{font-style:normal;font-size:11px;padding:5px 10px;border-radius:8px;background:var(--ink2);color:var(--muted)}
+.tabs i:first-child{background:var(--paper);color:var(--ink);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:0 2px;flex:1;align-content:start}
+.tile{aspect-ratio:1;position:relative;overflow:hidden}
+.tile svg{width:100%;height:100%;display:block}
+.tile em{position:absolute;right:5px;bottom:4px;font-style:normal;font-size:9px;font-weight:600;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.dock{display:flex;justify-content:space-around;padding:12px 10px 18px;border-top:1px solid var(--line);font-size:10px;color:var(--dim)}
+.dock span{display:flex;flex-direction:column;align-items:center;gap:3px}.dock span.on{color:var(--orange)}
+.float{position:absolute;z-index:3;background:rgba(26,28,34,.92);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:12px 14px;font-size:13px;box-shadow:0 20px 40px -12px rgba(0,0,0,.6)}
+.float b{display:block;font-family:"Space Grotesk",sans-serif;font-size:20px}
+.float small{color:var(--dim);font-size:12px}
+.f1{left:-4%;top:46%}.f2{right:-2%;bottom:16%}
+.bigshield{position:absolute;inset:auto;width:520px;max-width:120%;opacity:.07;z-index:1;top:50%;left:50%;transform:translate(-50%,-50%)}
+
+/* compare */
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:48px}
+.card{background:var(--ink2);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,34px)}
+.card.lf{background:linear-gradient(160deg,#2a1a14 0%,var(--ink2) 55%);border-color:rgba(255,106,61,.35)}
+.card h3{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:22px}
+.card ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.card li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;color:var(--muted)}
+.card li svg{margin-top:3px}
+
+/* features */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:48px}
+.feat{background:var(--ink2);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.ico{width:46px;height:46px;border-radius:14px;background:var(--ink3);display:grid;place-items:center;color:var(--orange)}
+.feat p{color:var(--muted);font-size:15px}
+.note{margin-top:22px;font-size:13px;color:var(--dim)}
+
+/* steps */
+.paper{background:var(--paper);color:var(--ink)}
+.paper .lede{color:#55524C}.paper .eyebrow{color:var(--deep)}.paper .acc{color:var(--deep)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin-top:56px;counter-reset:s}
+.step{border-top:2px solid var(--ink);padding-top:22px}
+.step .n{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:56px;line-height:1;color:var(--deep);margin-bottom:18px}
+.step h3{margin-bottom:10px;font-size:22px}
+.step p{color:#55524C}
+
+/* scenario */
+.scen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.locked{background:var(--ink2);border:1px solid var(--line);border-radius:24px;padding:26px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.9;color:var(--dim);overflow:hidden}
+.locked .k{color:var(--paper)}.locked .o{color:var(--orange)}
+.locked .scram{word-break:break-all;color:#55524C}
+.scen ul{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.scen li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;color:var(--muted)}
+
+/* faq */
+.faq{margin-top:40px;border-top:1px solid var(--line);max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 0;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:clamp(18px,2vw,21px)}
+summary::-webkit-details-marker{display:none}
+summary .pm{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink2);display:grid;place-items:center;transition:transform .2s;color:var(--orange)}
+details[open] summary .pm{transform:rotate(45deg)}
+details p{color:var(--muted);padding:0 0 24px;max-width:70ch}
+
+/* final cta */
+.cta{background:var(--orange);color:var(--ink);border-radius:32px;padding:clamp(36px,6vw,72px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center;position:relative;overflow:hidden}
+.cta .lede{color:#2b1a12}
+.cta .signup{margin-top:0}
+.cta .signup input[type=email]{background:var(--ink);border-color:var(--ink)}
+.cta .btn{background:var(--ink);color:var(--paper)}.cta .btn:hover{background:#000}
+.cta .fine{color:#3a2116}
+.cta .done{background:var(--ink);color:var(--paper)}
+.cta .ghost{color:var(--paper)}
+
+footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(64px,8vw,110px)}
+.foot{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
+.foot .logo svg{height:26px;width:auto}
+.foot p{color:var(--dim);font-size:14px;margin-top:12px;max-width:40ch}
+.foot nav{display:flex;flex-wrap:wrap;gap:22px;font-size:14px;color:var(--muted)}
+.foot nav a{text-decoration:none}
+.copy{margin-top:36px;font-size:13px;color:var(--dim)}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.phone{animation:none}html{scroll-behavior:auto}}
+@media(max-width:960px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.nav nav{display:none}.nav .btn{margin-left:auto}}
+@media(max-width:860px){.hero-grid,.scen,.cta{grid-template-columns:minmax(0,1fr)}.f1{left:0}.f2{right:0}}
+@media(max-width:640px){.compare,.feats,.steps{grid-template-columns:minmax(0,1fr)}.float{display:none}.nav .logo{height:26px}.signup .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="kh"><rect width="64" height="64" fill="#fff"/><circle cx="32" cy="29" r="5.5" fill="#000"/><rect x="29.7" y="30" width="4.6" height="11" rx="2.2" fill="#000"/></mask>
+    <symbol id="shield" viewBox="0 0 64 64"><g mask="url(#kh)"><path d="M32 5L10 13v19c0 14 10 22 22 28z" fill="#F2EEE6"/><path d="M32 5l22 8v19c0 14-10 22-22 28z" fill="#FF6A3D"/></g></symbol>
+    <symbol id="tick" viewBox="0 0 22 22"><circle cx="11" cy="11" r="11" fill="#FF6A3D"/><path d="M6.5 11.3l3 3 6-6.3" stroke="#0D0E12" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="cross" viewBox="0 0 22 22"><circle cx="11" cy="11" r="10.25" fill="none" stroke="#55524C" stroke-width="1.5"/><path d="M7.5 7.5l7 7M14.5 7.5l-7 7" stroke="#8C8A85" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="wordmark" viewBox="0 0 932 220"><g transform="translate(0 15) scale(2.96875)"><use href="#shield" width="64" height="64"/></g><path fill="#F2EEE6" d="M244.56 160V48h21.12v92.8h51.2V160ZM366.48 162.24q-11.84 0-21.28-4.8-9.44-4.8-14.88-13.92-5.44-9.12-5.44-21.92v-2.56q0-12.8 5.44-21.92 5.44-9.12 14.88-13.92 9.44-4.8 21.28-4.8 11.84 0 21.28 4.8 9.44 4.8 14.88 13.92 5.44 9.12 5.44 21.92v2.56q0 12.8-5.44 21.92-5.44 9.12-14.88 13.92-9.44 4.8-21.28 4.8Zm0-17.92q9.28 0 15.36-6 6.08-6 6.08-17.2v-1.6q0-11.2-6-17.2-6-6-15.44-6-9.28 0-15.36 6-6.08 6-6.08 17.2v1.6q0 11.2 6.08 17.2 6.08 6 15.36 6ZM460.72 162.24q-11.52 0-20.88-4.8-9.36-4.8-14.8-13.92-5.44-9.12-5.44-22.08v-2.24q0-12.96 5.44-22.08 5.44-9.12 14.8-13.92 9.36-4.8 20.88-4.8 11.36 0 19.52 4 8.16 4 13.2 10.96 5.04 6.96 6.64 15.76l-19.52 4.16q-.64-4.8-2.88-8.64-2.24-3.84-6.32-6.08-4.08-2.24-10.16-2.24-6.08 0-10.96 2.64-4.88 2.64-7.68 7.84-2.8 5.2-2.8 12.72v1.6q0 7.52 2.8 12.72 2.8 5.2 7.68 7.84 4.88 2.64 10.96 2.64 9.12 0 13.84-4.72 4.72-4.72 6-12.4l19.52 4.64q-2.08 8.48-7.12 15.44-5.04 6.96-13.2 10.96-8.16 4-19.52 4ZM514 160V48h20.16v61.92h2.88l26.24-29.28h26.24l-36.64 38.4L590.8 160h-25.92l-27.84-31.52h-2.88V160ZM614.16 160V97.28H594V80.64h20.16V65.92q0-8.16 4.88-13.04Q623.92 48 631.76 48h20.8v16.64H638.8q-4.48 0-4.48 4.8v11.2h20.8v16.64h-20.8V160ZM705.36 162.24q-11.84 0-21.28-4.8-9.44-4.8-14.88-13.92-5.44-9.12-5.44-21.92v-2.56q0-12.8 5.44-21.92 5.44-9.12 14.88-13.92 9.44-4.8 21.28-4.8 11.84 0 21.28 4.8 9.44 4.8 14.88 13.92 5.44 9.12 5.44 21.92v2.56q0 12.8-5.44 21.92-5.44 9.12-14.88 13.92-9.44 4.8-21.28 4.8Zm0-17.92q9.28 0 15.36-6 6.08-6 6.08-17.2v-1.6q0-11.2-6-17.2-6-6-15.44-6-9.28 0-15.36 6-6.08 6-6.08 17.2v1.6q0 11.2 6.08 17.2 6.08 6 15.36 6ZM762.32 160V48h20.16v112ZM833.68 162.24q-9.44 0-17.68-4.72-8.24-4.72-13.2-13.84-4.96-9.12-4.96-22.08v-2.56q0-12.96 4.96-22.08 4.96-9.12 13.12-13.84 8.16-4.72 17.76-4.72 7.2 0 12.08 1.68 4.88 1.68 7.92 4.24 3.04 2.56 4.64 5.44h2.88V48h20.16v112h-19.84v-9.6h-2.88q-2.72 4.48-8.4 8.16-5.68 3.68-16.56 3.68Zm6.08-17.6q9.28 0 15.52-6 6.24-6 6.24-17.52v-1.6q0-11.52-6.16-17.52-6.16-6-15.6-6-9.28 0-15.52 6-6.24 6-6.24 17.52v1.6q0 11.52 6.24 17.52 6.24 6 15.52 6Z"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Lockfold home"><svg viewBox="0 0 932 220"><use href="#wordmark"/></svg></a>
+    <nav aria-label="Main">
+      <a href="#why">Why Lockfold</a>
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn" href="#join">Join the waitlist</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="chips">
+        <span class="chip"><svg width="16" height="16"><use href="#shield"/></svg>Coming soon to iPhone and Android</span>
+      </div>
+      <h1>Your hidden album isn't hidden. <span class="acc">Lockfold is.</span></h1>
+      <p class="lede">A private photo vault that encrypts your photos on your phone. No cloud. No account. No backdoor — so nobody else can open them, not even us.</p>
+
+      <div class="form" id="join">
+        <form class="signup" novalidate>
+          <label class="hp">Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+          <input type="email" name="email" placeholder="Your email address" autocomplete="email" aria-label="Email address" required>
+          <button class="btn" type="submit">Join the waitlist</button>
+        </form>
+        <p class="err" role="alert"></p>
+        <p class="fine">Be first to know when Lockfold launches. We'll only email you about Lockfold, and you can unsubscribe any time.</p>
+        <div class="done" role="status">
+          <strong>You're on the list.</strong>
+          <p>We'll email you the moment Lockfold is ready. Know someone whose camera roll needs a lock?</p>
+          <div class="row"><button class="btn ghost share" type="button">Copy link to share</button></div>
+        </div>
+      </div>
+
+      <div class="chips">
+        <span class="chip"><svg width="16" height="16"><use href="#tick"/></svg>Encrypted on your phone</span>
+        <span class="chip"><svg width="16" height="16"><use href="#tick"/></svg>Never uploaded</span>
+        <span class="chip"><svg width="16" height="16"><use href="#tick"/></svg>No account needed</span>
+      </div>
+    </div>
+
+    <div class="stage" aria-label="Preview of the Lockfold app showing a locked vault of photos">
+      <svg class="bigshield" viewBox="0 0 64 64" aria-hidden="true"><use href="#shield"/></svg>
+      <div class="phone">
+        <div class="screen">
+          <div class="status"><span>9:41</span><span class="island"></span><span>100%</span></div>
+          <div class="apphead">
+            <div><b>Vault</b><br><span>12 items · only on this phone</span></div>
+            <span class="lockpill"><svg width="10" height="12" viewBox="0 0 10 12"><rect x="1" y="5" width="8" height="7" rx="1.5" fill="#0D0E12"/><path d="M2.8 5V3.6a2.2 2.2 0 014.4 0V5" stroke="#0D0E12" stroke-width="1.4" fill="none"/></svg>Locked</span>
+          </div>
+          <div class="tabs"><i>All</i><i>Albums</i><i>Videos</i></div>
+          <div class="grid" id="tiles"></div>
+          <div class="dock"><span class="on">● <span>Vault</span></span><span>＋ <span>Add</span></span><span>⚙ <span>Settings</span></span></div>
+        </div>
+      </div>
+      <div class="float f1"><small>Uploaded to a cloud</small><b>0 photos</b></div>
+      <div class="float f2"><small>Accounts to hack</small><b>None</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="why" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Why Lockfold</p>
+    <h2>A hidden folder is still <span class="acc">a folder.</span></h2>
+    <p class="lede" style="margin-top:18px">Most "hidden" albums and photo-lock apps just tuck photos out of sight. Lockfold scrambles them, on your phone, with a key only you hold.</p>
+    <div class="compare">
+      <div class="card">
+        <h3>Hidden album</h3>
+        <ul>
+          <li><svg width="22" height="22"><use href="#cross"/></svg>Opens with your phone's passcode — anyone who knows it can look.</li>
+          <li><svg width="22" height="22"><use href="#cross"/></svg>Often syncs to the cloud with the rest of your camera roll.</li>
+          <li><svg width="22" height="22"><use href="#cross"/></svg>The photos are only out of sight, not scrambled.</li>
+          <li><svg width="22" height="22"><use href="#cross"/></svg>Many lock apps want an account, an email or a login to their servers.</li>
+        </ul>
+      </div>
+      <div class="card lf">
+        <h3><svg width="26" height="26"><use href="#shield"/></svg>Lockfold</h3>
+        <ul>
+          <li><svg width="22" height="22"><use href="#tick"/></svg>Its own lock, separate from your phone's passcode.</li>
+          <li><svg width="22" height="22"><use href="#tick"/></svg>Photos stay on your phone. Nothing is ever uploaded.</li>
+          <li><svg width="22" height="22"><use href="#tick"/></svg>Encrypted, so without your key they're unreadable noise.</li>
+          <li><svg width="22" height="22"><use href="#tick"/></svg>No account, no sign-up, no servers holding your photos.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="features" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">What you get</p>
+    <h2>Private by design, <span class="acc">not by promise.</span></h2>
+    <div class="feats" id="feats"></div>
+    <p class="note">Lockfold is in development. Features may change before launch — waitlist members hear about them first.</p>
+  </div>
+</section>
+
+<section class="band paper" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Three steps. <span class="acc">Then it's locked.</span></h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Set your lock</h3><p>Choose how you unlock Lockfold and write your own recovery phrase. Note it down somewhere safe — it's the only way back in.</p></div>
+      <div class="step"><div class="n">2</div><h3>Move photos in</h3><p>Pick photos and videos from your camera roll. Lockfold encrypts each one on your phone as it comes in.</p></div>
+      <div class="step"><div class="n">3</div><h3>Close the vault</h3><p>When Lockfold closes, your photos go back to being scrambled. Only your key turns them back into pictures.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap scen">
+    <div>
+      <p class="eyebrow">If someone gets your phone</p>
+      <h2>They get the phone. <span class="acc">Not your photos.</span></h2>
+      <p class="lede" style="margin-top:18px">Lost it, lent it, left it unlocked on the table. Your camera roll is open to whoever's holding it. Your Lockfold vault isn't.</p>
+      <ul>
+        <li><svg width="22" height="22"><use href="#tick"/></svg>Knowing your phone passcode doesn't open Lockfold.</li>
+        <li><svg width="22" height="22"><use href="#tick"/></svg>There's no cloud copy to log in to from another device.</li>
+        <li><svg width="22" height="22"><use href="#tick"/></svg>There's no account for us to reset — and no backdoor for anyone to ask us to use.</li>
+      </ul>
+    </div>
+    <div class="locked" aria-label="Illustration: what a locked photo looks like without the key">
+      <div><span class="k">file</span>  beach_day_2026.jpg</div>
+      <div><span class="k">stored</span> <span class="o">on this phone only</span></div>
+      <div><span class="k">cloud copy</span> none</div>
+      <div><span class="k">without your key</span></div>
+      <div class="scram" id="scram"></div>
+      <div style="margin-top:10px"><span class="o">// Just noise. Even to us.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h2>Questions, answered.</h2>
+    <div class="faq" id="faqs"></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="cta">
+    <div>
+      <h2>Lock your camera roll before someone else opens it.</h2>
+      <p class="lede" style="margin-top:16px">Join the waitlist and be first in when Lockfold launches on iPhone and Android.</p>
+    </div>
+    <div class="form">
+      <form class="signup" novalidate>
+        <label class="hp">Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+        <input type="email" name="email" placeholder="Your email address" autocomplete="email" aria-label="Email address" required>
+        <button class="btn" type="submit">Join the waitlist</button>
+      </form>
+      <p class="err" role="alert"></p>
+      <p class="fine">No spam. Just launch news. Unsubscribe any time.</p>
+      <div class="done" role="status">
+        <strong>You're on the list.</strong>
+        <p>We'll email you the moment Lockfold is ready.</p>
+        <div class="row"><button class="btn ghost share" type="button">Copy link to share</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top" aria-label="Lockfold home"><svg viewBox="0 0 932 220"><use href="#wordmark"/></svg></a>
+        <p>Your private photos. Only on your phone. Coming soon to iPhone and Android.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#why">Why Lockfold</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#join">Join the waitlist</a>
+      </nav>
+    </div>
+    <p class="copy">© <span id="yr">2026</span> Lockfold · lockfold.co.uk</p>
+  </div>
+</footer>
+
+<script>
+{
+/* ─────────────────────────────────────────────────────────────
+   WAITLIST SET-UP: paste your Formspree form link between the quotes,
+   e.g. "https://formspree.io/f/abcdwxyz". Until then, the form shows
+   a "preview" message and doesn't save anything.
+   ───────────────────────────────────────────────────────────── */
+const FORM_ENDPOINT = "https://formspree.io/f/xqpqvebw";
+
+const SITE_URL = "https://lockfold.co.uk";
+
+/* photo tiles in the phone mock-up: everyday camera-roll scenes */
+const scenes = [
+  ["#f9a66c","#e0566b",'<circle cx="50" cy="58" r="16" fill="#ffd27a"/><path d="M0 70h100v30H0z" fill="#3d5a80"/>'],
+  ["#8ecae6","#219ebc",'<path d="M0 75l25-25 20 18 18-22 37 29v25H0z" fill="#2a4d3a"/>',"0:14"],
+  ["#c9a27e","#7f5539",'<ellipse cx="50" cy="66" rx="28" ry="20" fill="#f2e3c6"/><circle cx="38" cy="44" r="9" fill="#f2e3c6"/><circle cx="62" cy="44" r="9" fill="#f2e3c6"/>'],
+  ["#ffe8d6","#ddbea9",'<circle cx="50" cy="55" r="26" fill="#fff"/><circle cx="50" cy="55" r="18" fill="#e76f51"/><circle cx="44" cy="50" r="4" fill="#2a9d8f"/>'],
+  ["#22223b","#4a4e69",'<rect x="10" y="40" width="16" height="60" fill="#9a8c98"/><rect x="32" y="25" width="18" height="75" fill="#c9ada7"/><rect x="56" y="48" width="14" height="52" fill="#9a8c98"/><rect x="74" y="34" width="18" height="66" fill="#c9ada7"/>'],
+  ["#90be6d","#43aa8b",'<circle cx="74" cy="26" r="10" fill="#f9c74f"/><path d="M0 80q50-30 100 0v20H0z" fill="#277da1"/>',"0:42"],
+  ["#f4a261","#e76f51",'<path d="M30 100V60a20 20 0 0140 0v40z" fill="#264653"/>'],
+  ["#cdb4db","#a2d2ff",'<circle cx="50" cy="50" r="22" fill="#ffc8dd"/><circle cx="42" cy="46" r="3" fill="#333"/><circle cx="58" cy="46" r="3" fill="#333"/><path d="M42 58q8 6 16 0" stroke="#333" stroke-width="3" fill="none"/>'],
+  ["#0b132b","#1c2541",'<circle cx="30" cy="30" r="1.5" fill="#fff"/><circle cx="70" cy="20" r="1" fill="#fff"/><circle cx="60" cy="40" r="1.5" fill="#fff"/><circle cx="74" cy="66" r="14" fill="#f2eee6"/>'],
+  ["#e9c46a","#f4a261",'<rect x="20" y="40" width="60" height="40" rx="8" fill="#6d4c41"/><rect x="26" y="34" width="48" height="10" rx="5" fill="#fff3e0"/>',"1:05"],
+  ["#a8dadc","#457b9d",'<path d="M0 66c20-10 30 10 50 0s30 10 50 0v34H0z" fill="#1d3557"/>'],
+  ["#d8f3dc","#95d5b2",'<path d="M50 85V45" stroke="#2d6a4f" stroke-width="4"/><ellipse cx="38" cy="50" rx="12" ry="6" fill="#40916c"/><ellipse cx="62" cy="40" rx="12" ry="6" fill="#40916c"/>']
+];
+document.getElementById("tiles").innerHTML = scenes.map(([a,b,art,d],i)=>
+  `<div class="tile"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100" height="100" fill="url(#g${i})"/>${art}</svg>${d?`<em>${d}</em>`:""}</div>`).join("");
+
+/* features */
+const icon = p => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const feats = [
+  ['<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',"Encrypted on your phone","Every photo is scrambled on your device before it's stored. No key, no picture."],
+  ['<path d="M7 17a5 5 0 01-.5-10 6 6 0 0111.4 2A4 4 0 0117 17"/><path d="M3 3l18 18"/>',"No cloud, ever","Your vault never leaves your phone. There's no server copy to leak, hack or hand over."],
+  ['<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/>',"No account","No email, no password, no sign-up. Open the app and set your lock — that's it."],
+  ['<path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l2 2 3-4"/>',"Your own recovery phrase","You choose your recovery phrase and write it down. It's yours — we never see it or store it."],
+  ['<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',"Not even us","Lockfold can't open your vault. There's no master key and no backdoor."],
+  ['<rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/>',"iPhone and Android","Lockfold is coming to both, so it works whichever phone you carry."]
+];
+document.getElementById("feats").innerHTML = feats.map(([p,t,d])=>`<div class="feat"><div class="ico">${icon(p)}</div><h3>${t}</h3><p>${d}</p></div>`).join("");
+
+/* scrambled text */
+const hex="0123456789abcdef";let s="";for(let i=0;i<180;i++)s+=hex[Math.floor(Math.random()*16)]+(i%2?" ":"");
+document.getElementById("scram").textContent=s;
+
+/* FAQ */
+const faqs = [
+  ["When does Lockfold launch?","We're building it now. Join the waitlist and you'll be among the first to hear when it's ready to download."],
+  ["Is it for iPhone or Android?","Both. Lockfold is coming to iPhone and Android."],
+  ["Can Lockfold see my photos?","No. Your photos are encrypted on your phone and never uploaded, and there's no account or master key. We couldn't open your vault even if we wanted to."],
+  ["What if I forget my recovery phrase?","When you set up Lockfold, you write your own recovery phrase and note it down. Because we never see it or store it, we can't reset it for you — keep it somewhere safe."],
+  ["Is there a cloud backup?","No. Lockfold keeps everything on your phone only — that's the whole point. Nothing about your photos is sent to us or anyone else."],
+  ["Do I need to make an account?","No. There's no email, password or sign-up inside the app. The waitlist email is only so we can tell you when Lockfold launches."],
+  ["How much will it cost?","We'll share pricing before launch. Waitlist members hear first."],
+  ["What do you do with my email?","We use it only to send you Lockfold news, like the launch. We don't sell or share it, and you can unsubscribe any time."]
+];
+const plus = '<svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+document.getElementById("faqs").innerHTML = faqs.map(([q,a])=>`<details><summary>${q}<span class="pm">${plus}</span></summary><p>${a}</p></details>`).join("");
+
+/* waitlist forms */
+const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+document.querySelectorAll(".form").forEach(box=>{
+  const form = box.querySelector("form"), err = box.querySelector(".err"), btn = form.querySelector("button");
+  const show = m => { err.textContent = m; err.style.display = m ? "block" : "none"; };
+  form.addEventListener("submit", async e=>{
+    e.preventDefault(); show("");
+    const email = form.email.value.trim();
+    if (!isEmail(email)) { show("Please enter a valid email address."); form.email.focus(); return; }
+    if (form.company.value) { box.classList.add("sent"); return; } // bot trap
+    if (!FORM_ENDPOINT) {
+      box.querySelector(".done p").textContent = "Preview mode: this email wasn't saved. Add your form link to the site to start collecting sign-ups.";
+      box.classList.add("sent"); return;
+    }
+    btn.disabled = true; btn.textContent = "Joining…";
+    try {
+      const r = await fetch(FORM_ENDPOINT, {method:"POST", headers:{"Accept":"application/json","Content-Type":"application/json"}, body:JSON.stringify({email, source:"lockfold.co.uk waitlist"})});
+      if (!r.ok) throw new Error();
+      box.classList.add("sent");
+    } catch { show("Something went wrong. Please try again in a moment."); }
+    btn.disabled = false; btn.textContent = "Join the waitlist";
+  });
+  box.querySelector(".share").addEventListener("click", async ev=>{
+    try { await navigator.clipboard.writeText(SITE_URL); ev.target.textContent = "Link copied"; }
+    catch { ev.target.textContent = SITE_URL; }
+  });
+});
+document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
