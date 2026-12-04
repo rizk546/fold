@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="-ueZILmiayP4cxO4fVLYIFa2UqoCMsohRAQ13zP1G7g" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lockfold</title>
-<meta name="description" content="Lockfold is a private photo vault for iPhone. Photos are encrypted on your phone, with no cloud and no account. Join the waitlist.">
+<title>Lockfold – Private Photo Vault for iPhone</title>
+<meta name="description" content="Lockfold is a private photo vault for iPhone. Hide and lock photos with encryption on your phone — no cloud, no account. Join the waitlist.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png">
-<meta property="og:title" content="Lockfold — Your private photos. Only on your phone.">
+<meta property="og:title" content="Lockfold – Private Photo Vault for iPhone">
 <meta property="og:description" content="Encrypted on your phone. Never uploaded. Coming soon to iPhone — join the waitlist.">
 <meta property="og:image" content="https://lockfold.co.uk/og-share-image-1200x630.png">
 <meta property="og:type" content="website">
@@ -25,6 +25,9 @@
 {"@type":"Organization","name":"Lockfold","url":"https://lockfold.co.uk/","logo":"https://lockfold.co.uk/apple-touch-icon-180x180.png"},
 {"@type":"WebSite","name":"Lockfold","url":"https://lockfold.co.uk/","description":"Lockfold is a private photo vault for iPhone. Photos are encrypted on your phone, with no cloud and no account."}
 ]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "When does Lockfold launch?", "acceptedAnswer": {"@type": "Answer", "text": "We're building it now. Join the waitlist and you'll be among the first to hear when it's ready to download."}}, {"@type": "Question", "name": "Is it for iPhone or Android?", "acceptedAnswer": {"@type": "Answer", "text": "Lockfold is launching on iPhone first. Android is coming soon after — join the waitlist and we'll let you know when it's ready."}}, {"@type": "Question", "name": "Can Lockfold see my photos?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your photos are encrypted on your phone and never uploaded, and there's no account or master key. We couldn't open your vault even if we wanted to."}}, {"@type": "Question", "name": "Is this better than hiding photos in the iPhone Hidden album?", "acceptedAnswer": {"@type": "Answer", "text": "The Hidden album only moves photos out of your main library. Anyone who knows your phone passcode can open it, and it can sync to iCloud with the rest of your photos. Lockfold locks photos inside its own encrypted vault, with its own Face ID or Touch ID lock, and never uploads them."}}, {"@type": "Question", "name": "Can I take photos straight into the vault?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Lockfold's secure camera saves photos straight into your vault, so they never appear in your iPhone's gallery or camera roll."}}, {"@type": "Question", "name": "What if I forget my recovery phrase?", "acceptedAnswer": {"@type": "Answer", "text": "When you set up Lockfold, you write your own recovery phrase and note it down. Because we never see it or store it, we can't reset it for you — keep it somewhere safe."}}, {"@type": "Question", "name": "Is there a cloud backup?", "acceptedAnswer": {"@type": "Answer", "text": "No. Lockfold keeps everything on your phone only — that's the whole point. Nothing about your photos is sent to us or anyone else."}}, {"@type": "Question", "name": "Do I need to make an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. There's no email, password or sign-up inside the app. The waitlist email is only so we can tell you when Lockfold launches."}}, {"@type": "Question", "name": "How much will it cost?", "acceptedAnswer": {"@type": "Answer", "text": "We'll share pricing before launch. Waitlist members hear first."}}, {"@type": "Question", "name": "What do you do with my email?", "acceptedAnswer": {"@type": "Answer", "text": "We use it only to send you Lockfold news, like the launch. We don't sell or share it, and you can unsubscribe any time."}}]}
 </script>
 <meta name="theme-color" content="#0D0E12">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -161,6 +164,9 @@ header{position:sticky;top:0;z-index:20;background:rgba(13,14,18,.82);backdrop-f
 .feat{background:var(--ink2);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px}
 .ico{width:46px;height:46px;border-radius:14px;background:var(--ink3);display:grid;place-items:center;color:var(--orange)}
 .feat p{color:var(--muted);font-size:15px}
+.fl{text-decoration:none}.fl:hover{color:var(--orange)}
+.morelink{display:inline-block;margin-top:22px;color:var(--orange);font-weight:600;text-decoration:none}.morelink:hover{text-decoration:underline}
+.fine a{color:inherit}
 .note{margin-top:22px;font-size:13px;color:var(--dim)}
 
 /* mid-page signup */
@@ -210,7 +216,10 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(64p
 .foot{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
 .foot .logo svg{height:26px;width:auto}
 .foot p{color:var(--dim);font-size:14px;margin-top:12px;max-width:40ch}
-.foot nav{display:flex;flex-wrap:wrap;gap:22px;font-size:14px;color:var(--muted)}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;flex:1 1 560px;max-width:820px}
+.fcols div{display:grid;gap:8px;align-content:start;font-size:14px}.fcols h4{margin:0 0 4px;font:600 14px Inter,sans-serif;color:var(--paper)}
+.fcols a{text-decoration:none;color:var(--muted)}.fcols a:hover{color:var(--orange)}
+@media(max-width:640px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .foot nav a{text-decoration:none}
 .copy{margin-top:36px;font-size:13px;color:var(--dim)}
 
@@ -237,9 +246,9 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(64p
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="Lockfold home"><svg viewBox="0 0 932 220"><use href="#wordmark"/></svg></a>
     <nav aria-label="Main">
-      <a href="#why">Why Lockfold</a>
-      <a href="#features">Features</a>
-      <a href="#how">How it works</a>
+      <a href="/features/">Features</a>
+      <a href="/compare/">Compare</a>
+      <a href="/guides/">Guides</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a class="btn" href="#join">Join the waitlist</a>
@@ -253,8 +262,8 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(64p
       <div class="chips">
         <span class="chip"><svg width="16" height="16"><use href="#shield"/></svg>Coming soon to iPhone</span>
       </div>
-      <h1>Your hidden album isn't hidden. <span class="acc">Lockfold is.</span></h1>
-      <p class="lede">A private photo vault that encrypts your photos on your phone. No cloud. No account. No backdoor — so nobody else can open them, not even us.</p>
+      <h1>Your private photos. <span class="acc">Only on your phone.</span></h1>
+      <p class="lede">Lockfold is a private photo vault for iPhone that hides and locks your photos with encryption, right on your phone. No cloud. No account. No backdoor — so nobody else can open them, not even us.</p>
 
       <div class="form" id="join">
         <form class="signup" novalidate>
@@ -263,7 +272,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(64p
           <button class="btn" type="submit">Join the waitlist</button>
         </form>
         <p class="err" role="alert"></p>
-        <p class="fine">Be first to know when Lockfold launches. We'll only email you about Lockfold, and you can unsubscribe any time.</p>
+        <p class="fine">Be first to know when Lockfold launches. We'll only email you about Lockfold, and you can unsubscribe any time. <a href="/privacy/">Privacy policy</a></p>
         <div class="done" role="status">
           <strong>You're on the list.</strong>
           <p>We'll email you the moment Lockfold is ready. Know someone whose camera roll needs a lock?</p>
@@ -278,7 +287,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(64p
       </div>
     </div>
 
-    <div class="stage" aria-label="Preview of the Lockfold app showing a locked vault of photos">
+    <div class="stage" aria-label="Lockfold photo vault app on iPhone: unlocking with Face ID and browsing locked private photos">
       <svg class="bigshield" viewBox="0 0 64 64" aria-hidden="true"><use href="#shield"/></svg>
       <div class="phone">
         <div class="screen">
@@ -319,7 +328,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(64p
   <div class="wrap">
     <p class="eyebrow">Why Lockfold</p>
     <h2>A hidden folder is still <span class="acc">a folder.</span></h2>
-    <p class="lede" style="margin-top:18px">Most "hidden" albums and photo-lock apps just tuck photos out of sight. Lockfold scrambles them, on your phone, with a key only you hold.</p>
+    <p class="lede" style="margin-top:18px">Most ways to hide photos on iPhone — the Hidden album, secret folders, basic photo-lock apps — just tuck them out of sight. Lockfold encrypts them on your phone, with a key only you hold.</p>
     <div class="compare">
       <div class="card">
         <h3>Hidden album</h3>
@@ -340,15 +349,16 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(64p
         </ul>
       </div>
     </div>
+    <a class="morelink" href="/compare/lockfold-vs-iphone-hidden-album/">Read the full Lockfold vs iPhone Hidden album comparison →</a>
   </div>
 </section>
 
 <section class="band" id="features" style="padding-top:0">
   <div class="wrap">
-    <p class="eyebrow">What you get</p>
-    <h2>Private by design, <span class="acc">not by promise.</span></h2>
-    <div class="feats" id="feats"></div>
-    <p class="note">Lockfold is in development. Features may change before launch — waitlist members hear about them first.</p>
+    <p class="eyebrow">Photo vault features</p>
+    <h2>A photo vault that's private <span class="acc">by design.</span></h2>
+    <div class="feats" id="feats"><div class="feat"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div><h3><a class="fl" href="/features/encryption/">Encrypted on your phone</a></h3><p>Every photo is scrambled on your device before it's stored. No key, no picture.</p></div><div class="feat"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17a5 5 0 01-.5-10 6 6 0 0111.4 2A4 4 0 0117 17"/><path d="M3 3l18 18"/></svg></div><h3><a class="fl" href="/features/no-cloud-photo-vault/">No cloud, ever</a></h3><p>Your vault never leaves your phone. There's no server copy to leak, hack or hand over.</p></div><div class="feat"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg></div><h3><a class="fl" href="/features/no-cloud-photo-vault/">No account</a></h3><p>No email, no password, no sign-up. Open the app and set your lock — that's it.</p></div><div class="feat"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l2 2 3-4"/></svg></div><h3><a class="fl" href="/features/recovery-phrase/">Your own recovery phrase</a></h3><p>You choose your recovery phrase and write it down. It's yours — we never see it or store it.</p></div><div class="feat"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3><a class="fl" href="/features/encryption/">Not even us</a></h3><p>Lockfold can't open your vault. There's no master key and no backdoor.</p></div><div class="feat"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3><a class="fl" href="/features/face-id-photo-lock/">Made for iPhone</a></h3><p>Built for iPhone from the ground up, with Face ID and Touch ID to unlock your vault.</p></div><div class="feat"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/><path d="M12 14v3"/></svg></div><h3><a class="fl" href="/features/encryption/">AES-256 encryption</a></h3><p>Your photos are locked with AES-256, the same standard banks and governments trust to protect their data.</p></div><div class="feat"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><h3><a class="fl" href="/features/secure-camera/">Secure camera</a></h3><p>Take photos straight inside Lockfold. They go into your vault and are never saved to your gallery.</p></div><div class="feat"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg></div><h3><a class="fl" href="/features/face-id-photo-lock/">Locks itself</a></h3><p>Switch apps or put your phone down and Lockfold locks straight away, so it's never left open.</p></div></div>
+    <p class="note"><a class="morelink" style="margin:0 0 14px;display:block" href="/features/">See all Lockfold features →</a>Lockfold is in development. Features may change before launch — waitlist members hear about them first.</p>
   </div>
 </section>
 
@@ -366,7 +376,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(64p
         <button class="btn" type="submit">Join the waitlist</button>
       </form>
       <p class="err" role="alert"></p>
-      <p class="fine">Launch news only. Unsubscribe any time.</p>
+      <p class="fine">Launch news only. Unsubscribe any time. <a href="/privacy/">Privacy policy</a></p>
       <div class="done" role="status">
         <strong>You're on the list.</strong>
         <p>We'll email you the moment Lockfold is ready.</p>
@@ -379,7 +389,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(64p
 <section class="band paper" id="how">
   <div class="wrap">
     <p class="eyebrow">How it works</p>
-    <h2>Three steps. <span class="acc">Then it's locked.</span></h2>
+    <h2>Lock your photos in <span class="acc">three steps.</span></h2>
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>Set your lock</h3><p>Choose how you unlock Lockfold and write your own recovery phrase. Note it down somewhere safe — it's the only way back in.</p></div>
       <div class="step"><div class="n">2</div><h3>Move photos in</h3><p>Pick photos and videos from your camera roll. Lockfold encrypts each one on your phone as it comes in.</p></div>
@@ -391,9 +401,9 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(64p
 <section class="band">
   <div class="wrap scen">
     <div>
-      <p class="eyebrow">If someone gets your phone</p>
+      <p class="eyebrow">If someone gets your iPhone</p>
       <h2>They get the phone. <span class="acc">Not your photos.</span></h2>
-      <p class="lede" style="margin-top:18px">Lost it, lent it, left it unlocked on the table. Your camera roll is open to whoever's holding it. Your Lockfold vault isn't.</p>
+      <p class="lede" style="margin-top:18px">Lost it, lent it, left it unlocked on the table. Your camera roll is open to whoever's holding it. Your Lockfold vault — your locked, private photo album — isn't.</p>
       <ul>
         <li><svg width="22" height="22"><use href="#tick"/></svg>Knowing your phone passcode doesn't open Lockfold.</li>
         <li><svg width="22" height="22"><use href="#tick"/></svg>There's no cloud copy to log in to from another device.</li>
@@ -414,8 +424,8 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(64p
 <section class="band" id="faq" style="padding-top:0">
   <div class="wrap">
     <p class="eyebrow">FAQ</p>
-    <h2>Questions, answered.</h2>
-    <div class="faq" id="faqs"></div>
+    <h2>Photo vault questions, answered.</h2>
+    <div class="faq" id="faqs"><details><summary>When does Lockfold launch?<span class="pm"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary><p>We're building it now. Join the waitlist and you'll be among the first to hear when it's ready to download.</p></details><details><summary>Is it for iPhone or Android?<span class="pm"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary><p>Lockfold is launching on iPhone first. Android is coming soon after — join the waitlist and we'll let you know when it's ready.</p></details><details><summary>Can Lockfold see my photos?<span class="pm"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary><p>No. Your photos are encrypted on your phone and never uploaded, and there's no account or master key. We couldn't open your vault even if we wanted to.</p></details><details><summary>What if I forget my recovery phrase?<span class="pm"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary><p>When you set up Lockfold, you write your own recovery phrase and note it down. Because we never see it or store it, we can't reset it for you — keep it somewhere safe.</p></details><details><summary>Is there a cloud backup?<span class="pm"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary><p>No. Lockfold keeps everything on your phone only — that's the whole point. Nothing about your photos is sent to us or anyone else.</p></details><details><summary>Do I need to make an account?<span class="pm"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary><p>No. There's no email, password or sign-up inside the app. The waitlist email is only so we can tell you when Lockfold launches.</p></details><details><summary>How much will it cost?<span class="pm"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary><p>We'll share pricing before launch. Waitlist members hear first.</p></details><details><summary>What do you do with my email?<span class="pm"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary><p>We use it only to send you Lockfold news, like the launch. We don't sell or share it, and you can unsubscribe any time.</p></details><details><summary>Is this better than hiding photos in the iPhone Hidden album?<span class="pm"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary><p>The Hidden album only moves photos out of your main library. Anyone who knows your phone passcode can open it, and it can sync to iCloud with the rest of your photos. Lockfold locks photos inside its own encrypted vault, with its own Face ID or Touch ID lock, and never uploads them.</p></details><details><summary>Can I take photos straight into the vault?<span class="pm"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></summary><p>Yes. Lockfold's secure camera saves photos straight into your vault, so they never appear in your iPhone's gallery or camera roll.</p></details></div>
   </div>
 </section>
 
@@ -432,7 +442,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(64p
         <button class="btn" type="submit">Join the waitlist</button>
       </form>
       <p class="err" role="alert"></p>
-      <p class="fine">No spam. Just launch news. Unsubscribe any time.</p>
+      <p class="fine">No spam. Just launch news. Unsubscribe any time. <a href="/privacy/">Privacy policy</a></p>
       <div class="done" role="status">
         <strong>You're on the list.</strong>
         <p>We'll email you the moment Lockfold is ready.</p>
@@ -450,9 +460,12 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);margin-top:clamp(64p
         <a class="logo" href="#top" aria-label="Lockfold home"><svg viewBox="0 0 932 220"><use href="#wordmark"/></svg></a>
         <p>Your private photos. Only on your phone. Coming soon to iPhone.</p>
       </div>
-      <nav aria-label="Footer">
-        <a href="#why">Why Lockfold</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#join">Join the waitlist</a>
-      </nav>
+      <div class="fcols">
+        <div><h4>Features</h4><a href="/features/secure-camera/">Secure camera</a><a href="/features/no-cloud-photo-vault/">No cloud, ever</a><a href="/features/face-id-photo-lock/">Face ID and Touch ID lock</a><a href="/features/encryption/">AES-256 encryption</a><a href="/features/recovery-phrase/">Recovery phrase</a></div>
+        <div><h4>Compare</h4><a href="/compare/lockfold-vs-iphone-hidden-album/">Lockfold vs iPhone Hidden album</a></div>
+        <div><h4>Guides</h4><a href="/guides/how-to-hide-photos-on-iphone/">How to hide photos on iPhone</a><a href="/guides/remove-location-from-photos-iphone/">Remove location from photos</a></div>
+        <div><h4>Lockfold</h4><a href="#faq">FAQ</a><a href="#join">Join the waitlist</a><a href="/privacy/">Privacy policy</a></div>
+      </div>
     </div>
     <p class="copy">© <span id="yr">2026</span> Lockfold · lockfold.co.uk</p>
   </div>
@@ -489,37 +502,6 @@ document.getElementById("tiles").innerHTML = all.map(([a,b,art,d],i)=>
   `<div class="tile"><svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100" height="100" fill="url(#g${i})"/>${art}</svg>${d?`<em>${d}</em>`:""}</div>`).join("");
 
 /* features */
-const icon = p => `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const feats = [
-  ['<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>',"Encrypted on your phone","Every photo is scrambled on your device before it's stored. No key, no picture."],
-  ['<path d="M7 17a5 5 0 01-.5-10 6 6 0 0111.4 2A4 4 0 0117 17"/><path d="M3 3l18 18"/>',"No cloud, ever","Your vault never leaves your phone. There's no server copy to leak, hack or hand over."],
-  ['<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/>',"No account","No email, no password, no sign-up. Open the app and set your lock — that's it."],
-  ['<path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 15l2 2 3-4"/>',"Your own recovery phrase","You choose your recovery phrase and write it down. It's yours — we never see it or store it."],
-  ['<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',"Not even us","Lockfold can't open your vault. There's no master key and no backdoor."],
-  ['<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',"Made for iPhone","Built for iPhone from the ground up, with Face ID and Touch ID to unlock your vault."],
-  ['<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/><path d="M12 14v3"/>',"AES-256 encryption","Your photos are locked with AES-256, the same standard banks and governments trust to protect their data."],
-  ['<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',"Secure camera","Take photos straight inside Lockfold. They go into your vault and are never saved to your gallery."],
-  ['<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/>',"Locks itself","Switch apps or put your phone down and Lockfold locks straight away, so it's never left open."]
-];
-document.getElementById("feats").innerHTML = feats.map(([p,t,d])=>`<div class="feat"><div class="ico">${icon(p)}</div><h3>${t}</h3><p>${d}</p></div>`).join("");
-
-/* scrambled text */
-const hex="0123456789abcdef";let s="";for(let i=0;i<180;i++)s+=hex[Math.floor(Math.random()*16)]+(i%2?" ":"");
-document.getElementById("scram").textContent=s;
-
-/* FAQ */
-const faqs = [
-  ["When does Lockfold launch?","We're building it now. Join the waitlist and you'll be among the first to hear when it's ready to download."],
-  ["Is it for iPhone or Android?","Lockfold is launching on iPhone first. Android is coming soon after — join the waitlist and we'll let you know when it's ready."],
-  ["Can Lockfold see my photos?","No. Your photos are encrypted on your phone and never uploaded, and there's no account or master key. We couldn't open your vault even if we wanted to."],
-  ["What if I forget my recovery phrase?","When you set up Lockfold, you write your own recovery phrase and note it down. Because we never see it or store it, we can't reset it for you — keep it somewhere safe."],
-  ["Is there a cloud backup?","No. Lockfold keeps everything on your phone only — that's the whole point. Nothing about your photos is sent to us or anyone else."],
-  ["Do I need to make an account?","No. There's no email, password or sign-up inside the app. The waitlist email is only so we can tell you when Lockfold launches."],
-  ["How much will it cost?","We'll share pricing before launch. Waitlist members hear first."],
-  ["What do you do with my email?","We use it only to send you Lockfold news, like the launch. We don't sell or share it, and you can unsubscribe any time."]
-];
-const plus = '<svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-document.getElementById("faqs").innerHTML = faqs.map(([q,a])=>`<details><summary>${q}<span class="pm">${plus}</span></summary><p>${a}</p></details>`).join("");
 
 /* waitlist forms */
 const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
