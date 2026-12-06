@@ -18,7 +18,7 @@ p{margin:0 0 18px}
 header{position:sticky;top:0;z-index:20;background:rgba(13,14,18,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:28px;height:68px}
 .nav .logo{display:block;height:30px;flex:none}.nav .logo svg{height:100%;width:auto;display:block}
-.nav nav{display:flex;gap:26px;margin-left:auto;font-size:15px;color:var(--muted)}
+.nav nav{display:flex;gap:22px;margin-left:auto;font-size:15px;color:var(--muted)}
 .nav nav a{text-decoration:none}.nav nav a:hover,.nav nav a[aria-current]{color:var(--paper)}
 .nav .btn{min-height:42px;padding:0 18px;font-size:15px}
 
@@ -91,7 +91,7 @@ details p{color:var(--muted);padding-bottom:6px}
 .form.sent .signup,.form.sent .fine{display:none}.form.sent .done{display:block}
 
 footer{padding:56px 0 40px;border-top:1px solid var(--line)}
-.foot{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr));gap:28px}
+.foot{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(5,minmax(0,1fr));gap:28px}
 .foot .logo svg{height:26px;width:auto}
 .foot p{color:var(--dim);font-size:14px;margin-top:12px;max-width:34ch}
 .foot h4{margin:0 0 12px;font:600 14px Inter,sans-serif;color:var(--paper)}
