@@ -1,7 +1,7 @@
 // Lockfold sign-up boosters: in-article sign-up box, after-tool sign-up box and a sticky bar on phones.
 // Loaded before the page's own form script, so the boxes it adds are wired up like the others.
 (() => {
-const PERK = "Waitlist members get the beta first, and the first 500 get 3 months of Lockfold Pro free.";
+const PERK = "Waitlist members get the beta first.";
 const CHECKLIST = "/assets/lockfold-iphone-photo-privacy-checklist.pdf";
 const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } },
                 set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
@@ -50,7 +50,7 @@ if (tool) {
 if (!store.get("lf_joined") && !store.get("lf_bar_closed")) {
   const bar = document.createElement("div");
   bar.className = "lfbar";
-  bar.innerHTML = `<span>🔒 Get Lockfold first. <b>First 500 get 3 months of Pro free.</b></span><button type="button" class="lfbar-go">Join</button><button type="button" class="lfbar-x" aria-label="Close">×</button>`;
+  bar.innerHTML = `<span>🔒 Get the Lockfold beta first. <b>Join the waitlist.</b></span><button type="button" class="lfbar-go">Join</button><button type="button" class="lfbar-x" aria-label="Close">×</button>`;
   document.body.appendChild(bar);
   const forms = () => [...document.querySelectorAll(".form")].filter(f => f.offsetParent !== null);
   bar.querySelector(".lfbar-go").addEventListener("click", () => {
