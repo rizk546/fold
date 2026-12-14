@@ -56,7 +56,7 @@ $("#new").addEventListener("click", () => { img = null; boxes = []; stage.hidden
 $("#save").addEventListener("click", () => {
   live = null; draw();
   const type = $("#fmt").value;
-  cv.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "redacted." + (type === "image/png" ? "png" : "jpg"); a.click(); }, type, 0.92);
+  cv.toBlob(b => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "redacted." + (type === "image/png" ? "png" : "jpg"); a.click();  document.dispatchEvent(new Event("lockfold:tooldone")); }, type, 0.92);
 });
 
 drop.addEventListener("click", () => input.click());

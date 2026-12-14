@@ -1,0 +1,16 @@
+/* Lockfold sign-up boosters */
+.lfbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:center;background:#16181D;border:1px solid rgba(255,106,61,.45);border-radius:22px;padding:22px 24px;margin:30px 0}
+.lfbox h3{margin:0 0 6px;font:700 21px/1.25 "Space Grotesk",sans-serif;color:#F2EEE6}
+.lfbox .lfbox-copy p{margin:0;color:#B9B5AC;font-size:15px;line-height:1.55}
+.lfbox .form{margin:0}
+.lfbox .done a{color:#FF6A3D}
+.lfbox-tool{margin:-20px 0 40px}
+.form .done a{color:#FF6A3D}
+@media(max-width:760px){.lfbox{grid-template-columns:1fr;padding:18px}}
+.lfbar{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;display:none;align-items:center;gap:10px;background:#16181D;border:1px solid rgba(255,106,61,.55);border-radius:16px;padding:10px 10px 10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.45);color:#F2EEE6;font:14px/1.35 Inter,sans-serif;transform:translateY(140%);transition:transform .35s ease}
+.lfbar b{color:#FF6A3D;font-weight:600}
+.lfbar span{flex:1}
+.lfbar-go{background:#FF6A3D;color:#0D0E12;border:0;border-radius:999px;font:600 15px Inter,sans-serif;padding:10px 16px;cursor:pointer}
+.lfbar-x{background:none;border:0;color:#8C8A85;font-size:22px;line-height:1;padding:4px 6px;cursor:pointer}
+@media(max-width:760px){.lfbar{display:flex}.lfbar.on{transform:none}.lfbar.on.off{transform:translateY(140%)}}
+.lfbox .fine{color:#8C8A85;font-size:13px;margin:8px 0 0}.lfbox .fine a{color:#B9B5AC}

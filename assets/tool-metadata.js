@@ -108,6 +108,7 @@ async function handle(file) {
   row.querySelector("b").textContent = file.name;
   const a = row.querySelector("a"); a.href = dl; a.download = name;
   out.prepend(row);
+  document.dispatchEvent(new Event("lockfold:tooldone"));
 }
 
 const go = files => [...files].forEach(handle);

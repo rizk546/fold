@@ -12,6 +12,7 @@ Only state these about Lockfold. If a topic needs a fact that isn't here, leave 
 - **Free:** up to 150 photos and 20 videos. **Lockfold Pro:** unlimited photos and videos, custom app icons, private export. Several Pro plans in the app. **No prices yet** ("pricing announced before launch, waitlist members hear first").
 - **No adverts** in Free or Pro. **No third-party trackers or analytics**; Apple's own anonymous crash reports only if the user allows them in iPhone settings.
 - Website lockfold.co.uk, contact info@lockfold.co.uk. Call to action: join the waitlist.
+- Waitlist perks: waitlist members get the beta first, and the first 500 waitlist sign-ups get 3 months of Lockfold Pro free at launch. New sign-ups get a free "iPhone Photo Privacy Checklist" PDF (/assets/lockfold-iphone-photo-privacy-checklist.pdf).
 
 ## Writing rules
 - UK English (colour, organise, favourite), plain and calm. Short sentences.

@@ -28,6 +28,7 @@ async function handle(file) {
   const a = row.querySelector("a"); a.href = URL.createObjectURL(blob);
   a.download = file.name.replace(/\.[^.]+$/, "") + "-small." + (type === "image/webp" ? "webp" : "jpg");
   out.prepend(row);
+  document.dispatchEvent(new Event("lockfold:tooldone"));
 }
 
 $("#q").addEventListener("input", () => $("#qv").textContent = $("#q").value);
