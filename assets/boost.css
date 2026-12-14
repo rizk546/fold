@@ -12,5 +12,6 @@
 .lfbar span{flex:1}
 .lfbar-go{background:#FF6A3D;color:#0D0E12;border:0;border-radius:999px;font:600 15px Inter,sans-serif;padding:10px 16px;cursor:pointer}
 .lfbar-x{background:none;border:0;color:#8C8A85;font-size:22px;line-height:1;padding:4px 6px;cursor:pointer}
-@media(max-width:760px){.lfbar{display:flex}.lfbar.on{transform:none}.lfbar.on.off{transform:translateY(140%)}}
+.lfbar{display:flex}.lfbar.on{transform:none}.lfbar.on.off{transform:translateY(140%)}
+@media(min-width:761px){.lfbar{left:50%;right:auto;width:min(560px,calc(100% - 40px));margin-left:calc(min(560px,calc(100% - 40px))/-2);bottom:20px;font-size:15px}}
 .lfbox .fine{color:#8C8A85;font-size:13px;margin:8px 0 0}.lfbox .fine a{color:#B9B5AC}

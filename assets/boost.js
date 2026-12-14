@@ -63,7 +63,16 @@ if (!store.get("lf_joined") && !store.get("lf_bar_closed")) {
   const seen = new Set();
   const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); bar.classList.toggle("off", seen.size > 0); });
   addEventListener("load", () => document.querySelectorAll(".form").forEach(f => io.observe(f)));
-  setTimeout(() => bar.classList.add("on"), 1500);
+  // show the bar when the reader pauses scrolling (after reading a little), hide it while they scroll
+  let t = null, startY = scrollY;
+  addEventListener("scroll", () => {
+    bar.classList.remove("on");
+    clearTimeout(t);
+    t = setTimeout(() => {
+      const read = Math.abs(scrollY - startY) > innerHeight * 0.6 || scrollY > innerHeight;
+      if (read) bar.classList.add("on");
+    }, 900);
+  }, { passive: true });
 }
 
 // remember a sign-up so the bar stops showing
